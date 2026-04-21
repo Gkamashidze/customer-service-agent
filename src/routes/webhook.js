@@ -2,22 +2,27 @@ import { Router } from 'express';
 
 const router = Router();
 
-// Phase 2: Facebook Messenger webhook
-router.get('/webhook/messenger', (_req, res) => {
-  res.status(501).json({ error: 'Messenger webhook not yet implemented (Phase 2)' });
-});
+function handleVerification(req, res) {
+  const mode = req.query['hub.mode'];
+  const token = req.query['hub.verify_token'];
+  const challenge = req.query['hub.challenge'];
 
-router.post('/webhook/messenger', (_req, res) => {
-  res.status(501).json({ error: 'Messenger webhook not yet implemented (Phase 2)' });
-});
+  if (mode === 'subscribe' && token === process.env.META_VERIFY_TOKEN) {
+    return res.status(200).send(challenge);
+  }
 
-// Phase 2: WhatsApp Business webhook
-router.get('/webhook/whatsapp', (_req, res) => {
-  res.status(501).json({ error: 'WhatsApp webhook not yet implemented (Phase 2)' });
-});
+  return res.status(403).json({ error: 'Verification failed' });
+}
 
-router.post('/webhook/whatsapp', (_req, res) => {
-  res.status(501).json({ error: 'WhatsApp webhook not yet implemented (Phase 2)' });
-});
+function handleIncoming(req, res) {
+  console.log('Webhook payload:', JSON.stringify(req.body, null, 2));
+  return res.status(200).json({ status: 'ok' });
+}
+
+router.get('/webhook/messenger', handleVerification);
+router.post('/webhook/messenger', handleIncoming);
+
+router.get('/webhook/whatsapp', handleVerification);
+router.post('/webhook/whatsapp', handleIncoming);
 
 export default router;
