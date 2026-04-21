@@ -1,5 +1,12 @@
 -- Wish Motors — initial schema
 
+-- Drop existing tables cleanly (dev only — safe because no real data yet)
+DROP TABLE IF EXISTS orders        CASCADE;
+DROP TABLE IF EXISTS conversations CASCADE;
+DROP TABLE IF EXISTS vehicles      CASCADE;
+DROP TABLE IF EXISTS parts         CASCADE;
+DROP TABLE IF EXISTS clients       CASCADE;
+
 CREATE TABLE IF NOT EXISTS clients (
   id            SERIAL PRIMARY KEY,
   name          VARCHAR(255),
